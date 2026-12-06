@@ -57,6 +57,14 @@ docker compose run --rm composer install
 
 Create `.env` from `.env.example`, set `DB_HOST=mysql`, `DB_DATABASE=ai_builds_my_website`, `DB_USERNAME=root`, and `DB_PASSWORD=local-root-password`, then run `php artisan key:generate`, `php artisan migrate`, and `php artisan storage:link` in the PHP app container. The Compose app serves `public/` on port 8000.
 
+## Sample environment file
+
+`.env.example` is the safe template for local configuration. Copy it to `.env`, generate a local application key, and enter your own development database values. API key fields are blank placeholders; never commit `.env` or put real credentials in `.env.example`.
+
+## Deployment
+
+See [DEPLOY_RAILWAY.md](DEPLOY_RAILWAY.md) for the Railway deployment steps, including MySQL service variables, a persistent uploads volume, health checks, and the public website URL format. The included `.dockerignore` excludes `.env` and local uploaded files from the Docker build context.
+
 ## AI and search configuration
 
 Set `GEMINI_API_KEY` and optionally `GEMINI_MODEL` in `.env`. The key is only read server-side. With no key, fact extraction is skipped and website generation returns a configuration message; the rest of the app remains usable.

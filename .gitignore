@@ -10,5 +10,7 @@
 /storage/framework/views/*
 /storage/logs/*
 /.env
+/.env.*
+!/.env.example
 /.phpunit.cache
 .DS_Store
