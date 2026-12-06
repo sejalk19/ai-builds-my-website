@@ -1,0 +1,24 @@
+services:
+  app:
+    image: webdevops/php-nginx:8.3
+    working_dir: /app
+    volumes: [".:/app"]
+    ports: ["8000:80"]
+    environment:
+      WEB_DOCUMENT_ROOT: /app/public
+      PHP_DISMOD: "ioncube"
+    depends_on: [mysql]
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: ai_builds_my_website
+      MYSQL_ROOT_PASSWORD: local-root-password
+    ports: ["3306:3306"]
+    volumes: ["mysql_data:/var/lib/mysql"]
+  composer:
+    image: composer:2
+    working_dir: /app
+    volumes: [".:/app"]
+    profiles: ["tools"]
+volumes:
+  mysql_data:

@@ -1,0 +1,14 @@
+/vendor
+/node_modules
+/bootstrap/cache/*.php
+/public/build
+/public/hot
+/storage/*.key
+/storage/app/private/*
+/storage/framework/cache/data/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/logs/*
+/.env
+/.phpunit.cache
+.DS_Store

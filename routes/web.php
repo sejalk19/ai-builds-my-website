@@ -1,0 +1,33 @@
+<?php
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BusinessController;
+use App\Http\Controllers\WebsiteController;
+use App\Http\Controllers\SettingsController;
+use Illuminate\Support\Facades\Route;
+Route::get('/', fn()=>view('landing'))->name('home');
+Route::middleware('guest')->group(function(){ Route::get('/register',[AuthController::class,'registerForm'])->name('register'); Route::post('/register',[AuthController::class,'register']); Route::get('/login',[AuthController::class,'loginForm'])->name('login'); Route::post('/login',[AuthController::class,'login']); });
+Route::post('/logout',[AuthController::class,'logout'])->middleware('auth')->name('logout');
+Route::middleware('auth')->group(function(){
+ Route::get('/dashboard',[BusinessController::class,'dashboard'])->name('dashboard');
+ Route::get('/websites',[BusinessController::class,'index'])->name('websites.index');
+ Route::get('/settings',[SettingsController::class,'show'])->name('settings');
+ Route::patch('/settings/profile',[SettingsController::class,'profile'])->name('settings.profile');
+ Route::patch('/settings/password',[SettingsController::class,'password'])->name('settings.password');
+ Route::get('/websites/create',[BusinessController::class,'create'])->name('business.create');
+ Route::post('/websites',[BusinessController::class,'store'])->name('business.store');
+ Route::get('/businesses/{business}/verify',[BusinessController::class,'verify'])->name('business.verify');
+ Route::patch('/businesses/{business}/facts/{fact}',[BusinessController::class,'updateFact'])->name('facts.update');
+ Route::post('/businesses/{business}/generate',[WebsiteController::class,'generate'])->name('website.generate');
+ Route::post('/businesses/{business}/research',[BusinessController::class,'research'])->name('business.research');
+ Route::post('/businesses/{business}/sources/{source}/facts',[BusinessController::class,'addSearchFact'])->name('business.source-fact');
+ Route::get('/websites/{website}/edit',[WebsiteController::class,'edit'])->name('website.edit');
+ Route::patch('/websites/{website}/sections/{section}',[WebsiteController::class,'updateSection'])->name('section.update');
+ Route::post('/websites/{website}/sections/{section}/regenerate',[WebsiteController::class,'regenerate'])->name('section.regenerate');
+ Route::post('/websites/{website}/publish',[WebsiteController::class,'publish'])->name('website.publish');
+ Route::post('/websites/{website}/unpublish',[WebsiteController::class,'unpublish'])->name('website.unpublish');
+ Route::patch('/websites/{website}/slug',[WebsiteController::class,'slug'])->name('website.slug');
+ Route::get('/websites/{website}/preview',[WebsiteController::class,'preview'])->name('website.preview');
+ Route::get('/websites/{website}/images/{file}',[WebsiteController::class,'privateImage'])->name('website.image');
+});
+Route::get('/sites/{slug}/images/{file}',[WebsiteController::class,'publicImage'])->name('site.image');
+Route::get('/sites/{slug}',[WebsiteController::class,'publicSite'])->name('site.public');
