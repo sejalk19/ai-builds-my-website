@@ -12,6 +12,9 @@ RUN apt-get update \
         unzip \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
     && docker-php-ext-install -j"$(nproc)" gd mbstring opcache pdo_mysql \
+    && (a2dismod mpm_event || true) \
+    && (a2dismod mpm_worker || true) \
+    && a2enmod mpm_prefork \
     && a2enmod headers rewrite \
     && sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf /etc/apache2/apache2.conf \
     && sed -ri 's/Listen 80/Listen 8080/' /etc/apache2/ports.conf \
@@ -27,6 +30,9 @@ RUN apt-get update \
         'ServerName localhost' \
         > /etc/apache2/conf-available/laravel.conf \
     && a2enconf laravel \
+    && loaded_mpms="$(apache2ctl -M 2>&1 | awk '$1 ~ /^mpm_(prefork|event|worker)_module$/ { print $1 }')" \
+    && test "$loaded_mpms" = "mpm_prefork_module" \
+    && printf 'Verified exactly one Apache MPM is loaded: %s\n' "$loaded_mpms" \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
