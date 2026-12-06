@@ -35,6 +35,10 @@ RUN apt-get update \
     && printf 'Verified exactly one Apache MPM is loaded: %s\n' "$loaded_mpms" \
     && rm -rf /var/lib/apt/lists/*
 
+RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
+COPY docker/php/uploads.ini $PHP_INI_DIR/conf.d/zz-uploads.ini
+RUN php -r '$expected = ["upload_max_filesize" => "10M", "post_max_size" => "300M", "max_file_uploads" => "30", "memory_limit" => "256M"]; foreach ($expected as $key => $value) { if (ini_get($key) !== $value) { fwrite(STDERR, "Unexpected PHP setting: $key\n"); exit(1); } } if (filter_var(ini_get("display_errors"), FILTER_VALIDATE_BOOLEAN)) { fwrite(STDERR, "display_errors must be off\n"); exit(1); }'
+
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 
 WORKDIR /var/www/html

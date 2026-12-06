@@ -15,7 +15,7 @@
      <span class="eyebrow">{{ $section->type==='hero'?'WELCOME':Str::upper(Str::headline($section->type)) }}</span>
      @if($section->title)<h1>{{ $section->title }}</h1>@endif
      @if($section->body)<p>{{ $section->body }}</p>@endif
-     @if($sectionImage)<img class="public-section-image" src="{{ route('site.image',[$website->slug,$sectionImage]) }}" alt="{{ $sectionImage->original_name }}">@endif
+     @if($sectionImage)<img class="public-section-image" src="{{ $imageUrl($sectionImage) }}" alt="{{ $sectionImage->original_name }}">@endif
      @if($section->type==='contact')
       <div class="contact-lines">
        @if($confirmedFacts->get('phone'))<div>Phone <a href="tel:{{ $confirmedFacts->get('phone') }}">{{ $confirmedFacts->get('phone') }}</a></div>@endif
@@ -31,7 +31,7 @@
   @endforelse
  </div>
  @if($website->business->files->where('kind','image')->isNotEmpty())
-  <section class="public-gallery"><div class="public-inner"><span class="eyebrow">A LOOK AROUND</span><h2>From our business</h2><div class="photo-grid">@foreach($website->business->files->where('kind','image') as $file)<img src="{{ route('site.image',[$website->slug,$file]) }}" alt="{{ $file->original_name }}">@endforeach</div></div></section>
+  <section class="public-gallery"><div class="public-inner"><span class="eyebrow">A LOOK AROUND</span><h2>From our business</h2><div class="photo-grid">@foreach($website->business->files->where('kind','image') as $file)<img src="{{ $imageUrl($file) }}" alt="{{ $file->original_name }}">@endforeach</div></div></section>
  @endif
  <footer class="public-footer"><b>{{ $confirmedFacts->get('business_name',$confirmedFacts->get('name')) }}</b><span>{{ $confirmedFacts->get('city') }}</span></footer>
 </div>

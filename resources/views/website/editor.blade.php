@@ -14,7 +14,8 @@
   </header>
   <div class="page-wrap narrow">
    @include('partials.alerts')
-   <div class="editor-title"><span class="eyebrow">YOUR WEBSITE, YOUR WAY</span><h1>{{ $website->business->name }}</h1><p>Review every claim before publishing. Changes go live when you publish.</p></div>
+   <div class="editor-title"><span class="eyebrow">YOUR WEBSITE, YOUR WAY</span><h1>{{ $website->business->name }}</h1><p>Review every claim before publishing.</p></div>
+   @if($website->status==='draft')<div class="alert alert-info" role="status">This website is a draft and is not publicly visible. Photos appear on the public website after you publish it.</div>@endif
    <div class="content-panel slug-panel"><div><b>Your public address</b><small>{{ url('/sites/'.$website->slug) }}</small></div><form method="post" action="{{ route('website.slug',$website) }}" class="slug-form">@csrf @method('PATCH')<input class="form-control" name="slug" value="{{ $website->slug }}" required><button class="btn btn-outline-primary rounded-pill">Save link</button></form></div>
    <div class="section-toolbar"><div><h2>Page sections</h2><p>Only reviewed, visible sections can be published.</p></div><a href="{{ route('business.verify',$website->business) }}" class="text-link">Review business facts →</a></div>
    @forelse($website->sections as $section)

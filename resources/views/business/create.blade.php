@@ -37,8 +37,8 @@
     <section data-form-step="3">
     <hr>
     <h2 class="form-section-title"><span>03</span> Your files <small>Optional · private documents and original photos</small></h2>
-    <label class="form-label">Documents and price lists <small>PDF, up to 10 MB each</small></label><input class="form-control" type="file" name="documents[]" accept="application/pdf,.pdf" multiple>
-    <label class="form-label mt-3">Business photos <small>JPG, PNG or WebP, up to 8 MB each</small></label><input class="form-control" type="file" name="photos[]" accept="image/jpeg,image/png,image/webp" multiple>
+    <label class="form-label">Documents and price lists <small>PDF, up to 10 MB each</small></label><input class="form-control" type="file" name="documents[]" accept="application/pdf,.pdf" multiple data-max-files="10">
+    <label class="form-label mt-3">Business photos <small>JPG, PNG or WebP, up to 8 MB each</small></label><input class="form-control" type="file" name="photos[]" accept="image/jpeg,image/png,image/webp" multiple data-max-files="20">
     <p class="field-note mt-2">Uploaded images appear in the photo gallery on your published website.</p>
     <div class="form-submit"><button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-step-back>← Back</button><a href="{{ route('dashboard') }}" class="btn btn-outline-secondary rounded-pill px-4">Cancel</a><button type="submit" class="btn btn-primary rounded-pill px-4">Save and review facts →</button></div>
     </section>
